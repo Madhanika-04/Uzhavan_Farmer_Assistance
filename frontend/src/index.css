@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-on-error-container: #93000a;
+  --color-surface-container: #eceeef;
+  --color-secondary-container: #fdcdbc;
+  --color-on-primary-fixed-variant: #005312;
+  --color-outline: #707a6c;
+  --color-on-secondary-fixed: #2e150b;
+  --color-secondary-fixed-dim: #ebbcac;
+  --color-surface-container-low: #f2f4f5;
+  --color-outline-variant: #bfcaba;
+  --color-on-tertiary-fixed-variant: #07521d;
+  --color-surface-container-highest: #e1e3e4;
+  --color-on-primary-fixed: #002204;
+  --color-surface-tint: #1b6d24;
+  --color-on-secondary-container: #795548;
+  --color-inverse-on-surface: #eff1f2;
+  --color-on-secondary: #ffffff;
+  --color-tertiary-container: #387b41;
+  --color-error-container: #ffdad6;
+  --color-surface-bright: #f8fafb;
+  --color-surface-container-high: #e6e8e9;
+  --color-tertiary-fixed-dim: #90d792;
+  --color-on-secondary-fixed-variant: #603f33;
+  --color-surface-dim: #d8dadb;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed-dim: #88d982;
+  --color-background: #f8fafb;
+  --color-tertiary: #1d622b;
+  --color-surface-container-lowest: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-background: #191c1d;
+  --color-on-primary-container: #cbffc2;
+  --color-on-tertiary-container: #c7ffc5;
+  --color-primary: #0d631b;
+  --color-secondary-fixed: #ffdbcf;
+  --color-on-tertiary-fixed: #002107;
+  --color-secondary: #7a5649;
+  --color-inverse-primary: #88d982;
+  --color-surface-variant: #e1e3e4;
+  --color-primary-container: #2e7d32;
+  --color-surface: #f8fafb;
+  --color-on-surface: #191c1d;
+  --color-inverse-surface: #2e3132;
+  --color-on-error: #ffffff;
+  --color-tertiary-fixed: #abf4ac;
+  --color-on-surface-variant: #40493d;
+  --color-on-tertiary: #ffffff;
+  --color-primary-fixed: #a3f69c;
+
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  --radius-default: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+}
+
+@layer base {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+}
+
+.custom-glass {
+  background: rgba(46, 125, 50, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body {
+  min-height: max(884px, 100dvh);
+  @apply bg-background text-on-background font-body;
+}
+
+@layer utilities {
+  .loader-ring {
+    border: 2px dashed rgba(74, 222, 128, 0.4);
+    border-top: 2px solid #4ade80;
+    border-radius: 50%;
+    animation: spin 3s linear infinite;
+  }
+  .loader-ring-inner {
+    border: 2px dotted #4ade80;
+    border-radius: 50%;
+    animation: spin 2s linear infinite reverse;
+  }
+  .text-shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.8) 0%, #4ade80 50%, rgba(255,255,255,0.8) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
